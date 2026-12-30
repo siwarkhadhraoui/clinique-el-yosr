@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rendez-vous - Clinique El Yosr</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="logo">Clinique El Yosr</div>
+    <nav class="nav">
+      <a href="index.html">Accueil</a>
+      <a href="rdv.html" class="active">Rendez-vous</a>
+      <a href="admin.html">Réception</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Prendre un rendez-vous</h1>
+
+    <form id="rdv-form" class="card form-box">
+      <label>Nom et prénom</label>
+      <input type="text" id="nom" required>
+
+      <label>Téléphone</label>
+      <input type="tel" id="tel" required>
+
+      <label>CIN (optionnel)</label>
+      <input type="text" id="cin">
+
+      <label>Spécialité</label>
+      <select id="specialite">
+        <option value="Médecine générale">Médecine générale</option>
+        <option value="Cardiologie">Cardiologie</option>
+        <option value="Pédiatrie">Pédiatrie</option>
+        <option value="Analyses">Analyses</option>
+      </select>
+
+      <label>Date</label>
+      <input type="date" id="date" required>
+
+      <label>Créneau horaire</label>
+      <select id="heure">
+        <option value="09:00">09:00</option>
+        <option value="09:30">09:30</option>
+        <option value="10:00">10:00</option>
+        <option value="10:30">10:30</option>
+        <option value="11:00">11:00</option>
+      </select>
+
+      <button type="submit" class="btn">Confirmer et obtenir un ticket</button>
+    </form>
+
+    <div id="ticket-box" class="ticket hidden">
+      <h2>Ticket confirmé</h2>
+      <p class="ticket-num" id="ticket-num"></p>
+      <p id="ticket-details"></p>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

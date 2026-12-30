@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Réception - Clinique El Yosr</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="logo">Clinique El Yosr</div>
+    <nav class="nav">
+      <a href="index.html">Accueil</a>
+      <a href="rdv.html">Rendez-vous</a>
+      <a href="admin.html" class="active">Réception</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="login-box" class="card form-box">
+      <h2>Connexion Réception</h2>
+      <label>Identifiant</label>
+      <input type="text" id="login-user" placeholder="reception">
+      <label>Mot de passe</label>
+      <input type="password" id="login-pass" placeholder="1234">
+      <button id="login-btn" class="btn">Se connecter</button>
+    </section>
+
+    <section id="dashboard" class="hidden">
+      <div class="top-bar">
+        <div>
+          <h1>Salle d'attente & Rendez-vous</h1>
+          <p>Ticket en cours : <strong id="current-ticket">Aucun</strong></p>
+        </div>
+        <button id="next-btn" class="btn">Appeler suivant</button>
+      </div>
+
+      <div class="stats">
+        <div class="stat">En attente : <span id="count-attente">0</span></div>
+        <div class="stat">En cours : <span id="count-cours">0</span></div>
+        <div class="stat">Terminé : <span id="count-termine">0</span></div>
+      </div>
+
+      <input type="text" id="search" class="search" placeholder="Rechercher par nom, téléphone ou ticket...">
+
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Ticket</th>
+            <th>Patient</th>
+            <th>Tél</th>
+            <th>Spécialité</th>
+            <th>Heure</th>
+            <th>Statut</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="rdv-tbody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
