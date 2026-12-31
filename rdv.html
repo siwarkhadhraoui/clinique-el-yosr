@@ -1,64 +1,102 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rendez-vous - Clinique El Yosr</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinique El Yosr - Rendez-vous</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="header">
-    <div class="logo">Clinique El Yosr</div>
-    <nav class="nav">
-      <a href="index.html">Accueil</a>
-      <a href="rdv.html" class="active">Rendez-vous</a>
-      <a href="admin.html">Réception</a>
-    </nav>
-  </header>
 
-  <main class="container">
-    <h1>Prendre un rendez-vous</h1>
+    <header class="navbar">
+        <div class="logo">Clinique <span>El Yosr</span></div>
+        <nav>
+            <a href="index.html">Accueil</a>
+            <a href="index.html#services">Services</a>
+            <a href="rdv.html" class="active">Rendez-vous</a>
+            <a href="admin.html">Admin</a>
+        </nav>
+    </header>
 
-    <form id="rdv-form" class="card form-box">
-      <label>Nom et prénom</label>
-      <input type="text" id="nom" required>
+    <main class="container stack">
+        <div class="form-card">
+            <h2>Formulaire de Rendez-vous</h2>
+            <p class="subtitle">Remplissez vos données pour envoyer votre demande en ligne.</p>
 
-      <label>Téléphone</label>
-      <input type="tel" id="tel" required>
+            <form id="rdvForm">
+                <div class="form-group">
+                    <label for="nom">Nom et Prénom</label>
+                    <input type="text" id="nom" placeholder="Ex: Ahmed Ben Ali" required>
+                </div>
 
-      <label>CIN (optionnel)</label>
-      <input type="text" id="cin">
+                <div class="form-group">
+                    <label for="tel">Numéro de téléphone</label>
+                    <input type="tel" id="tel" placeholder="Ex: 55123456" required>
+                </div>
 
-      <label>Spécialité</label>
-      <select id="specialite">
-        <option value="Médecine générale">Médecine générale</option>
-        <option value="Cardiologie">Cardiologie</option>
-        <option value="Pédiatrie">Pédiatrie</option>
-        <option value="Analyses">Analyses</option>
-      </select>
+                <div class="form-group">
+                    <label for="email">Adresse Email</label>
+                    <input type="email" id="email" placeholder="Ex: ahmed@email.com" required>
+                </div>
 
-      <label>Date</label>
-      <input type="date" id="date" required>
+                <div class="form-group">
+                    <label for="cinPhoto">Photo de la carte d'identité (CIN)</label>
+                    <input type="file" id="cinPhoto" accept="image/*" required>
+                </div>
 
-      <label>Créneau horaire</label>
-      <select id="heure">
-        <option value="09:00">09:00</option>
-        <option value="09:30">09:30</option>
-        <option value="10:00">10:00</option>
-        <option value="10:30">10:30</option>
-        <option value="11:00">11:00</option>
-      </select>
+                <div class="form-group">
+                    <label for="service">Service souhaité</label>
+                    <select id="service" required>
+                        <option value="" disabled selected>-- Choisir un service --</option>
+                        <option value="Cardiologie">Cardiologie</option>
+                        <option value="Chirurgie Générale">Chirurgie Générale</option>
+                        <option value="Pédiatrie">Pédiatrie</option>
+                        <option value="Radiologie">Radiologie</option>
+                        <option value="Laboratoire">Laboratoire</option>
+                        <option value="Consultation Générale">Consultation Générale</option>
+                    </select>
+                </div>
 
-      <button type="submit" class="btn">Confirmer et obtenir un ticket</button>
-    </form>
+                <div class="form-group">
+                    <label for="date">Date du rendez-vous</label>
+                    <input type="date" id="date" required>
+                </div>
 
-    <div id="ticket-box" class="ticket hidden">
-      <h2>Ticket confirmé</h2>
-      <p class="ticket-num" id="ticket-num"></p>
-      <p id="ticket-details"></p>
-    </div>
-  </main>
+                <div class="form-group">
+                    <label for="heure">Heure du rendez-vous</label>
+                    <select id="heure" required>
+                        <option value="" disabled selected>-- Choisir une heure --</option>
+                    </select>
+                </div>
 
-  <script src="script.js"></script>
+                <div class="form-group">
+                    <label for="message">Notes (optionnel)</label>
+                    <textarea id="message" rows="3" placeholder="Symptômes ou remarques..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-primary btn-full">Envoyer la demande</button>
+            </form>
+
+            <div id="confirmationMsg" class="alert-success hidden">
+                Demande envoyée. En attente de validation par l'administration.
+            </div>
+        </div>
+
+        <div class="form-card">
+            <h2>Suivre mon Rendez-vous</h2>
+            <p class="subtitle">Entrez votre téléphone pour voir si la demande est acceptée ou refusée.</p>
+            <div class="form-group">
+                <input type="tel" id="searchTel" placeholder="Ex: 55123456">
+            </div>
+            <button type="button" onclick="verifierStatut()" class="btn-primary btn-full">Vérifier le statut</button>
+            <div id="statutResult" class="status-box"></div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Clinique El Yosr - Tous droits réservés.</p>
+    </footer>
+
+    <script src="script.js"></script>
 </body>
 </html>

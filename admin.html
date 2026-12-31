@@ -1,65 +1,114 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Réception - Clinique El Yosr</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinique El Yosr - Administration</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="header">
-    <div class="logo">Clinique El Yosr</div>
-    <nav class="nav">
-      <a href="index.html">Accueil</a>
-      <a href="rdv.html">Rendez-vous</a>
-      <a href="admin.html" class="active">Réception</a>
-    </nav>
-  </header>
 
-  <main class="container">
-    <section id="login-box" class="card form-box">
-      <h2>Connexion Réception</h2>
-      <label>Identifiant</label>
-      <input type="text" id="login-user" placeholder="reception">
-      <label>Mot de passe</label>
-      <input type="password" id="login-pass" placeholder="1234">
-      <button id="login-btn" class="btn">Se connecter</button>
-    </section>
+    <header class="navbar">
+        <div class="logo">Clinique <span>El Yosr</span></div>
+        <nav>
+            <a href="index.html">Accueil</a>
+            <a href="index.html#services">Services</a>
+            <a href="rdv.html">Rendez-vous</a>
+            <a href="admin.html" class="active">Admin</a>
+        </nav>
+    </header>
 
-    <section id="dashboard" class="hidden">
-      <div class="top-bar">
-        <div>
-          <h1>Salle d'attente & Rendez-vous</h1>
-          <p>Ticket en cours : <strong id="current-ticket">Aucun</strong></p>
+    <main class="container stack">
+        <div id="adminLoginCard" class="form-card">
+            <h2>Accès Administrateur</h2>
+            <p class="subtitle">Espace réservé à l'équipe de la Clinique El Yosr.</p>
+
+            <form id="adminLoginForm">
+                <div class="form-group">
+                    <label for="adminCode">Code d'accès clinique</label>
+                    <input type="password" id="adminCode" placeholder="Entrez le code" required>
+                </div>
+                <button type="submit" class="btn-primary btn-full">Se connecter</button>
+            </form>
+
+            <p id="adminLoginError" class="empty-state hidden">Code incorrect.</p>
         </div>
-        <button id="next-btn" class="btn">Appeler suivant</button>
-      </div>
 
-      <div class="stats">
-        <div class="stat">En attente : <span id="count-attente">0</span></div>
-        <div class="stat">En cours : <span id="count-cours">0</span></div>
-        <div class="stat">Terminé : <span id="count-termine">0</span></div>
-      </div>
+        <div id="adminPanelCard" class="admin-card hidden">
+            <div class="admin-header">
+                <div>
+                    <h2>Espace Administrateur</h2>
+                    <p class="subtitle">Confirmation et suivi des demandes de rendez-vous.</p>
+                </div>
+                <div>
+                    <button type="button" onclick="exporterCSV()" class="btn-primary">Exporter CSV</button>
+                    <button type="button" onclick="viderTout()" class="btn-danger-outline">Tout effacer</button>
+                    <button type="button" onclick="deconnexionAdmin()" class="btn-danger-outline">Déconnexion</button>
+                </div>
+            </div>
 
-      <input type="text" id="search" class="search" placeholder="Rechercher par nom, téléphone ou ticket...">
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <span id="countTotal">0</span>
+                    <small>Total</small>
+                </div>
+                <div class="stat-box">
+                    <span id="countPending">0</span>
+                    <small>En attente</small>
+                </div>
+                <div class="stat-box">
+                    <span id="countAccepted">0</span>
+                    <small>Acceptés</small>
+                </div>
+                <div class="stat-box">
+                    <span id="countRefused">0</span>
+                    <small>Refusés</small>
+                </div>
+            </div>
 
-      <table class="table">
-        <thead>
-          <tr>
-            <th>Ticket</th>
-            <th>Patient</th>
-            <th>Tél</th>
-            <th>Spécialité</th>
-            <th>Heure</th>
-            <th>Statut</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody id="rdv-tbody"></tbody>
-      </table>
-    </section>
-  </main>
+            <div class="admin-filters">
+                <input type="text" id="adminSearch" placeholder="Rechercher patient, téléphone ou service...">
+                <select id="adminFilterStatut">
+                    <option value="Tous">Tous les statuts</option>
+                    <option value="En attente">En attente</option>
+                    <option value="Accepté">Acceptés</option>
+                    <option value="Refusé">Refusés</option>
+                </select>
+            </div>
 
-  <script src="script.js"></script>
+            <div id="adminConfirmBanner" class="alert-success hidden"></div>
+
+            <div class="table-responsive">
+                <table id="rdvTable">
+                    <thead>
+                        <tr>
+                            <th>Patient</th>
+                            <th>CIN</th>
+                            <th>Téléphone</th>
+                            <th>Service</th>
+                            <th>Date</th>
+                            <th>Heure</th>
+                            <th>Statut</th>
+                            <th>Confirmation</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rdvList"></tbody>
+                </table>
+            </div>
+            <p id="emptyMsg" class="empty-state hidden">Aucune demande pour le moment.</p>
+        </div>
+    </main>
+    <div id="cinModal" class="modal hidden" onclick="fermerCinModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button type="button" class="modal-close" onclick="fermerCinModal()">&times;</button>
+            <img id="cinModalImg" src="" alt="Carte d'identité CIN">
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Clinique El Yosr - Tous droits réservés.</p>
+    </footer>
+
+    <script src="script.js"></script>
 </body>
 </html>

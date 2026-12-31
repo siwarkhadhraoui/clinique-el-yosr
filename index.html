@@ -1,42 +1,83 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Clinique El Yosr</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinique El Yosr - Accueil</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="header">
-    <div class="logo">Clinique El Yosr</div>
-    <nav class="nav">
-      <a href="index.html" class="active">Accueil</a>
-      <a href="rdv.html">Rendez-vous</a>
-      <a href="admin.html">Réception</a>
-    </nav>
-  </header>
 
-  <main class="container">
+    <header class="navbar">
+        <div class="logo">Clinique <span>El Yosr</span></div>
+        <nav>
+            <a href="index.html" class="active">Accueil</a>
+            <a href="#services">Services</a>
+            <a href="rdv.html">Rendez-vous</a>
+            <a href="admin.html">Admin</a>
+        </nav>
+    </header>
+
     <section class="hero">
-      <h1>Bienvenue à la Clinique El Yosr</h1>
-      <p>Prenez votre rendez-vous en ligne et suivez la file d'attente simplement.</p>
-      <a href="rdv.html" class="btn">Prendre un rendez-vous</a>
+        <div class="hero-content">
+            <h1>Bienvenue à la Clinique El Yosr</h1>
+            <p>Votre santé et votre bien-être sont notre priorité absolue.</p>
+            <a href="rdv.html" class="btn-primary">Prendre un rendez-vous</a>
+        </div>
     </section>
 
-    <section class="grid-3">
-      <div class="card">
-        <h3>Spécialités</h3>
-        <p>Médecine générale, cardiologie, pédiatrie, analyses et imagerie.</p>
-      </div>
-      <div class="card">
-        <h3>Horaires</h3>
-        <p>Lundi – Samedi : 08h00 – 18h00. Urgences : 24h/24.</p>
-      </div>
-      <div class="card">
-        <h3>Contact</h3>
-        <p>Adresse : Centre-ville. Tél : 72 000 000.</p>
-      </div>
+    <section id="services" class="services-section">
+        <h2>Nos Services Médicaux</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="icon">🚑</div>
+                <h3>Urgences 24/7</h3>
+                <p>Prise en charge immédiate avec une équipe qualifiée.</p>
+            </div>
+            <div class="service-card">
+                <div class="icon">❤️</div>
+                <h3>Cardiologie</h3>
+                <p>Diagnostics complets et suivi personnalisé.</p>
+            </div>
+            <div class="service-card">
+                <div class="icon">🩺</div>
+                <h3>Chirurgie Générale</h3>
+                <p>Blocs opératoires modernes et équipements médicaux.</p>
+            </div>
+            <div class="service-card">
+                <div class="icon">👶</div>
+                <h3>Pédiatrie</h3>
+                <p>Soins adaptés aux nourrissons, enfants et adolescents.</p>
+            </div>
+            <div class="service-card">
+                <div class="icon">🔬</div>
+                <h3>Laboratoire</h3>
+                <p>Analyses médicales rapides et fiables.</p>
+            </div>
+            <div class="service-card">
+                <div class="icon">🩻</div>
+                <h3>Radiologie</h3>
+                <p>Scanner, IRM et radiographie numérique.</p>
+            </div>
+        </div>
     </section>
-  </main>
+    <section class="location-section">
+        <div class="location-card">
+            <img src="clinique-elyosr-internationale.jpg" alt="Clinical El Yosr Internationale" class="clinic-photo">
+            <div class="location-info">
+                <h2>Clinical El Yosr Internationale</h2>
+                <p class="subtitle">Accueil médical, consultations spécialisées et prise en charge rapide.</p>
+                <p><strong>Adresse :</strong> Rue Ibn El Jazzar (شارع ابن الجزار)</p>
+                <p><strong>Téléphone :</strong> <a href="tel:31220220">31 220 220</a></p>
+                <p><strong>Horaires :</strong> Ouvert 24h/24</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Clinical+El+Yosr+Internationale+Rue+Ibn+El+Jazzar" target="_blank" rel="noopener" class="btn-primary">Voir sur Google Maps</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Clinique El Yosr - Tous droits réservés.</p>
+    </footer>
+
 </body>
 </html>
